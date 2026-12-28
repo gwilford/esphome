@@ -32,7 +32,7 @@ void Jsnsr04tComponent::check_frame_(const uint8_t *frame) {
   }
   if (frame[3] == checksum) {
     uint16_t distance = encode_uint16(frame[1], frame[2]);
-    if (distance > ((this->model_ == AJ_SR04M) ? 200 : 250)) {
+    if (distance > ((this->model_ == AJ_SR04M) ? 200 : 196)) {
       float meters = distance / 1000.0f;
       ESP_LOGV(TAG, "Distance from sensor: %umm, %.3fm", distance, meters);
       this->publish_state(meters);
